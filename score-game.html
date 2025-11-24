@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Score Reveal Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(4, 100px);
+      gap: 15px;
+      justify-content: center;
+    }
+    .box {
+      width: 100px;
+      height: 100px;
+      background: #4a90e2;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      font-size: 20px;
+      border-radius: 10px;
+      user-select: none;
+    }
+    .box.opened {
+      background: #2ecc71;
+    }
+    .controls {
+      margin-top: 25px;
+    }
+    textarea {
+      width: 300px;
+      height: 80px;
+    }
+  </style>
+</head>
+<body>
+  <h2>🎮 Score Reveal Ice Breaker</h2>
+  <p>Click a box to reveal the score. You can input your own scores below.</p>
+
+  <div class="controls">
+    <textarea id="scoreInput" placeholder="Enter scores separated by commas (e.g. 10, -5, 20, -10)"></textarea><br /><br />
+    <button onclick="applyScores()">Apply Scores to Boxes</button>
+  </div>
+
+  <br />
+  <div class="container" id="boxContainer"></div>
+
+  <script>
+    let scores = [10, -5, 20, -10, 15, -20, 5, -15];
+
+    function loadBoxes() {
+      const container = document.getElementById('boxContainer');
+      container.innerHTML = '';
+      scores.forEach((score, index) => {
+        const box = document.createElement('div');
+        box.classList.add('box');
+        box.textContent = '?';
+        box.onclick = () => revealScore(box, score);
+        container.appendChild(box);
+      });
+    }
+
+    function revealScore(box, score) {
+      box.textContent = score;
+      box.classList.add('opened');
+      box.onclick = null;
+    }
+
+    function applyScores() {
+      const input = document.getElementById('scoreInput').value;
+      if (!input.trim()) return alert('Please enter scores!');
+      scores = input.split(',').map(x => Number(x.trim()));
+      loadBoxes();
+    }
+
+    loadBoxes();
+  </script>
+</body>
+</html>
